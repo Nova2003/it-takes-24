@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -z "${BLENDER:-}" ]]; then
+  if command -v blender >/dev/null; then
+    BLENDER=blender
+  else
+    BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
+  fi
+fi
+name="$1"
+shift
+case "$name" in
+ may|cody|rose) driver=people;;
+ cutie) driver=plush;;
+ heli|rocket) driver=aircraft;;
+ captain) driver=captain;;
+ nailong) driver=nailong;;
+ duke) driver=duke;;
+ *) exit 2;;
+esac
+"$BLENDER" -b --factory-startup --python-exit-code 3 -P "$PWD/art/$driver.py" -- --only "$name" "$@"
