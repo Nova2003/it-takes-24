@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#302049">
+<meta name="author" content="Acerola">
+<title>it takes 24</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="scene" aria-label="it takes 24, 3D adventure by Acerola"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+<div id="ui"></div>
+<div id="load"><span>it takes <b>24</b></span><i><u id="bar"></u></i><small id="loadtext">Opening the toy chest</small></div>
+<div id="error" hidden></div>
+<script>
+window.addEventListener("error",e=>{const f=document.getElementById("error");f.hidden=false;f.innerText="The room could not load. Try a recent browser with WebGL 2 enabled.\n"+e.message});
+window.addEventListener("unhandledrejection",e=>{const f=document.getElementById("error");f.hidden=false;f.innerText="We couldn't open the toy chest.\n"+String(e.reason)});
+/*ASSETS*/
+/*CODE*/
+</script>
+<!-- LICENSE_HERE -->
+</body></html>
