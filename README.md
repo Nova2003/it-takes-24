@@ -1,4 +1,4 @@
-# it takes 24
+# IT TAKES 24
 
 **It takes 2 非官方同人关卡重置｜小象那关**
 
