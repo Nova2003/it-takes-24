@@ -1,0 +1,30 @@
+# Installed dependencies and local builds
+node_modules/
+dist/
+qa/
+coverage/
+*.tmp
+*.log
+.env
+.env.*
+*.pem
+*.key
+
+# Editors and Blender safety copies
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+.vscode/
+.idea/
+
+# Reference recordings and browser captures
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.h264
+*.wav
+*.zip

@@ -1,0 +1,25 @@
+{
+  "name": "it-takes-24",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  },
+  "version": "1.0.0",
+  "description": "A two-seat cardboard helicopter adventure for one or two players, built with Three.js and Blender.",
+  "author": "Acerola",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "build:debug": "node build.mjs --test"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nova2003/it-takes-24.git"
+  }
+}

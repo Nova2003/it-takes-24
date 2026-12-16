@@ -1,0 +1,22 @@
+import {build} from 'esbuild';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+const debug=process.argv.includes('--test');
+const read=s=>fs.readFileSync(s,'utf8');
+let resources={};
+for(const name of ['may','cody','cutie','rose','rocket','heli','captain','nailong','duke'])resources[name]=zlib.gzipSync(fs.readFileSync('glb/'+name+'.glb'),{level:8}).toString('base64');
+
+let soundFiles={},label=read('materials/Siren.svg');
+for(const id of ['tempest','chuckle','bellow','amaterasu'])soundFiles[id]=fs.readFileSync('materials/'+id+'.mp3').toString('base64');
+const mark=[...label.matchAll(/<path class="st[01]" d="([^"]+)"/g)].map(x=>x[1].replace(/\s+/g,' '));
+if(mark.length!==2)throw new Error('Missing sleeve artwork');
+let result=(await build({entryPoints:['src/main.js'],format:'iife',bundle:true,write:false,minify:!debug,legalComments:'none',charset:'utf8',target:['safari16.4','chrome109'],define:{__DEV__:String(debug)}})).outputFiles[0].text;
+let html=read('src/game.html').replace('/*STYLE*/',()=>read('src/game.css')).replace('/*ASSETS*/',()=> 'const PACK='+JSON.stringify(resources)+';const RECORDS='+JSON.stringify(soundFiles)+';const SIREN='+JSON.stringify(mark)+';').replace('/*CODE*/',()=>result.replaceAll('</script','<\\/script')).replace('LICENSE_HERE',()=>read('node_modules/three/LICENSE')+'\nIncludes locally modelled 3D scenes, original foley, excerpts of the three supplied recordings and a Starbucks cup mark. All marks belong to their respective owners.');
+const output = debug ? 'qa' : 'dist';
+fs.mkdirSync(output, {recursive: true});
+const filename = path.join(output, debug ? 'play.html' : 'it-takes-24.html');
+fs.writeFileSync(filename+'.tmp',html);fs.renameSync(filename+'.tmp',filename);
+console.log(new Date().toISOString(),filename,(Buffer.byteLength(html)/1048576).toFixed(2)+' MiB', 'code',result.length);
