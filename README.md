@@ -1,6 +1,10 @@
 # it takes 24
 
+**It takes 2 非官方同人关卡重置｜小象那关**
+
 **Acerola** · Three.js · WebGL 2 · Blender · 单人 / 同键盘双人
+
+如果《双人成行》里，小象也能有一个好结局呢？
 
 一只害怕的小象躲进了纸壳火箭。你们要合力搬开积木，把 24 号直升机拖出来，越过玩具房的钟楼，穿过一场突然降临的海上风暴，把小象平安送回书桌。
 
@@ -47,7 +51,7 @@ npm test
 
 ## English
 
-A tiny two-seat helicopter chases a runaway cardboard rocket across a toy room. Play solo or share a keyboard. [Download the standalone HTML](https://github.com/Nova2003/it-takes-24/releases/latest/download/it-takes-24.html), open it in a desktop WebGL 2 browser, and press **Play**. Pause with **Esc** for controls. Build from source with `npm ci` and `npm run build`. Blender is optional for playing and building the game.
+An unofficial fan reimagining of the elephant chapter from *It Takes Two*. A tiny two-seat helicopter chases a runaway cardboard rocket across a toy room. Play solo or share a keyboard. [Download the standalone HTML](https://github.com/Nova2003/it-takes-24/releases/latest/download/it-takes-24.html), open it in a desktop WebGL 2 browser, and press **Play**. Pause with **Esc** for controls. Build from source with `npm ci` and `npm run build`. Blender is optional for playing and building the game.
 
 ## 许可
 
